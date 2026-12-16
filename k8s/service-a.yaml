@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-a
+  namespace: scm-4170
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: service-a
+  template:
+    metadata:
+      labels:
+        app: service-a
+    spec:
+      containers:
+        - name: service-a
+          image: scm-4170-service-a:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:8080"
+            - name: CAPACITY_SERVICE_URL
+              value: "http://service-b:8080"
+            - name: SCM_JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: scm-4170-jwt
+                  key: SCM_JWT_SECRET
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-a
+  namespace: scm-4170
+spec:
+  type: ClusterIP
+  selector:
+    app: service-a
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

@@ -1,0 +1,15 @@
+{
+  "assignmentNumber": 4170,
+  "project": "Training",
+  "namespace": "scm-4170",
+  "initialCapacity": 4190,
+  "businessRules": {
+    "maxSeatsPerEnrolment": 5,
+    "oneActiveEnrolmentPerTeamPerCourse": true
+  },
+  "resources": [
+    { "id": "4170-R1", "capacity": 4190 },
+    { "id": "4170-R2", "capacity": 4195 },
+    { "id": "4170-R3", "capacity": 4200 }
+  ]
+}
